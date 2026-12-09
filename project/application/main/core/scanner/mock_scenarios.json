@@ -1,0 +1,69 @@
+{
+  "_info": "Feste Befunde fuer den ScannerMock. Schluessel = IPv4, Wert = Liste von Befunden. Alle Testhosts mit Service-Profil HTTP anlegen. Felder wie in VulnerabilityScanResult; 'erwartung' ist nur ein Kommentar und wird vom Code ignoriert.",
+  "hosts": {
+    "8.8.8.8": [
+      {
+        "erwartung": "Fall A: Registrierung -> Blocked. Netzwerk, Port gehoert zum Profil HTTP, QoD >= 70, CVSS ohne Verfuegbarkeit 9.1 >= 7.",
+        "name": "Mock: Remote Code Execution im Webserver",
+        "port": "443",
+        "proto": "tcp",
+        "qod": 80,
+        "cvss_version": 3,
+        "cvss_base_score": 9.8,
+        "cvss_base_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "refs": ["CVE-0000-0001"],
+        "description": "Mock-Befund fuer Fall A (Block)."
+      }
+    ],
+    "9.9.9.9": [
+      {
+        "erwartung": "Fall B: Registrierung -> Online (kein Block-Grund). Periodischer Scan -> Mail 'NOT BLOCKED'. Port 22 gehoert nicht zum Profil HTTP, aber CVSS >= 7 und QoD >= 70.",
+        "name": "Mock: Kritische Luecke im SSH-Dienst",
+        "port": "22",
+        "proto": "tcp",
+        "qod": 80,
+        "cvss_version": 3,
+        "cvss_base_score": 9.8,
+        "cvss_base_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "refs": ["CVE-0000-0002"],
+        "description": "Mock-Befund fuer Fall B (nur Warnung)."
+      }
+    ],
+    "1.0.0.1": [
+      {
+        "erwartung": "Fall C: Registrierung -> Online. QoD 30 liegt unter der Schwelle 70, der Befund wird ignoriert.",
+        "name": "Mock: Unsicherer Befund mit niedriger QoD",
+        "port": "443",
+        "proto": "tcp",
+        "qod": 30,
+        "cvss_version": 3,
+        "cvss_base_score": 9.8,
+        "cvss_base_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "refs": ["CVE-0000-0003"],
+        "description": "Mock-Befund fuer Fall C (ignoriert)."
+      }
+    ],
+    "8.8.4.4": [
+      {
+        "erwartung": "Fall D: Registrierung -> Online. Gleicher Befund wie Fall A, aber per Override als False Positive markiert.",
+        "name": "Mock: Remote Code Execution (False Positive)",
+        "port": "443",
+        "proto": "tcp",
+        "qod": 80,
+        "cvss_version": 3,
+        "cvss_base_score": 9.8,
+        "cvss_base_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "refs": ["CVE-0000-0004"],
+        "description": "Mock-Befund fuer Fall D (False Positive).",
+        "overrides": [
+          {
+            "id": "mock-override-1",
+            "nvt_oid": "1.3.6.1.4.1.25623.1.0.900000",
+            "new_threat": "False Positive",
+            "new_severity": 0.0
+          }
+        ]
+      }
+    ]
+  }
+}

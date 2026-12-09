@@ -5,3 +5,5 @@
 *.sqlight
 .pip_cache/
 .env.prod
+# Testszenarien fuer den Mock-Scanner versionieren
+!application/main/core/scanner/mock_scenarios.json
