@@ -45,6 +45,11 @@ class HostStatus(Enum):
     BLOCKED = 'Blocked'
     ONLINE = 'Online'
 
+class HostZone(Enum):
+    DMZ = 'DMZ'
+    INTERN = 'Intern'
+    EMPTY = ''
+
 
 class HostServiceProfile(Enum):
     """
