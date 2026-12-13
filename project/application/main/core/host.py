@@ -6,6 +6,7 @@ from .rule_generator import HostBasedPolicy
 from .contracts import (HostFW,
                         HostServiceProfile,
                         HostStatus,
+                        HostZone,
                         HostBasedPolicyProtocol,
                         HostBasedPolicySrc)
 
@@ -29,6 +30,7 @@ class MyHost():
         fw: HostFW = HostFW.EMPTY,
         host_based_policies: list[HostBasedPolicy] = [],
         comment: str = '',
+        zone: HostZone = HostZone.EMPTY,
     ):
 
         # Mandatory
@@ -48,12 +50,14 @@ class MyHost():
         self.fw = fw
         self.host_based_policies = host_based_policies
         self.comment = comment
+        self.zone = zone
 
     def __str__(self) -> str:
         return (f"IPv4: {str(self.ipv4_addr)} "
                 + f"Status: {self.get_status_display()} "
                 + f"Service Profile: {self.get_service_profile_display()} "
-                + f"FW: {self.get_fw_display()}")
+                + f"FW: {self.get_fw_display()}"
+                + f"Zone: {self.get_zone_display()}")
 
     def __eq__(self, other):
         return (ipaddress.IPv4Address(self.ipv4_addr)
@@ -92,6 +96,12 @@ class MyHost():
             return self.status.value
         except AttributeError:
             return "Not available!"
+    
+    def get_zone_display(self) -> str:
+        try:
+            return self.zone.value
+        except AttributeError:
+            return "Not available"
 
     def get_dns_rcs_display(self) -> str:
         try:
@@ -136,6 +146,9 @@ class MyHost():
             return False
 
         if not isinstance(self.ipv4_addr, ipaddress.IPv4Address):
+            return False
+
+        if self.zone not in HostZone:
             return False
 
         # check for valid mac address format if mac is set
