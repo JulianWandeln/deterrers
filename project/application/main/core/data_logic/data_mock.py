@@ -7,7 +7,8 @@ from main.core.data_logic.data_abstract import DataAbstract
 from main.core.host import MyHost
 from main.core.contracts import (HostStatus,
                                  HostServiceProfile,
-                                 HostFW)
+                                 HostFW,
+                                 HostZone)
 from main.core.rule_generator import HostBasedPolicy
 
 logger = logging.getLogger(__name__)
@@ -53,6 +54,7 @@ class DataMockWrapper(DataAbstract):
                         "fw": HostFW.EMPTY.name,
                         "host_based_policies": [],
                         "comment": "",
+                        "zone": HostZone.EMPTY.name
                     }
                 }
                 json.dump(data, f)
@@ -96,7 +98,8 @@ class DataMockWrapper(DataAbstract):
                 HostFW[data["fw"]],
                 [HostBasedPolicy.from_string(pol)
                  for pol in data["host_based_policies"]],
-                data["comment"]
+                data["comment"],
+                HostZone[data.get("zone", HostZone.EMPTY.name)]
             )
 
     def get_hosts_of_admin(
@@ -123,7 +126,8 @@ class DataMockWrapper(DataAbstract):
                         HostFW[host_data["fw"]],
                         [HostBasedPolicy.from_string(pol)
                          for pol in host_data["host_based_policies"]],
-                        host_data["comment"]
+                        host_data["comment"],
+                        HostZone[host_data.get("zone", HostZone.EMPTY.name)]
                     ))
         return hosts
 
@@ -227,7 +231,8 @@ class DataMockWrapper(DataAbstract):
             "fw": host.fw.name,
             "host_based_policies": [pol.to_string()
                                     for pol in host.host_based_policies],
-            "comment": host.comment
+            "comment": host.comment,
+            "zone": host.zone.name
         }
 
         with open(self.f_path, "w") as f:
