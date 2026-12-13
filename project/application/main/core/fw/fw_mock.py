@@ -12,6 +12,8 @@ logger = logging.getLogger(__name__)
 
 class FWMock(FWAbstract):
 
+    DEFAULT_DATA_FILE = "./fw_mock_data.json"
+    
     def __init__(
         self,
         username: str,
@@ -21,7 +23,7 @@ class FWMock(FWAbstract):
     ) -> None:
         super().__init__(username, password, url)
 
-        self.f_path = "./fw_mock_data.json"
+        self.f_path = kwargs.get("data_file", self.DEFAULT_DATA_FILE)
         if not os.path.exists(self.f_path):
             with open(self.f_path, "x") as f:
                 pass
